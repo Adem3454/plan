@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),TR='tr',L=['year','month','week','day'];
+const $=s=>document.querySelector(s),TR='tr',L=['life','year','month','week','day'];
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
@@ -37,10 +37,10 @@ function vDay(){const ds=ymd(V.d),t=TODAY(),n=byDay(ds);
  if(ds===t){const s=plans.filter(p=>p.day<t&&!p.done);if(s.length)h+=`<h2>Kayanlar</h2><div class="card slid">${s.map(row).join('')}</div>`}
  return h+(n.length?'':'<p class="hint">Bu gün boş. Aşağıdan plan ekle ya da dinlen.</p>')}
 
-function render(dir=0){const i=L.indexOf(V.l),par=['',String(V.d.getFullYear()),AY[V.d.getMonth()],'Hafta'][i];
- $('#app').innerHTML=`<nav><span><button class="mb" data-pa="menu">☰</button><button data-a="out">${i?'‹ '+par:''}</button></span><span><button data-a="prev">‹</button><button data-a="today">Bugün</button><button data-a="next">›</button><button data-a="set">⋯</button></span></nav>`+[vYear,vMonth,vWeek,vDay][i]();
+function render(dir=0){const i=L.indexOf(V.l),par=['','Hayat',String(V.d.getFullYear()),AY[V.d.getMonth()],'Hafta'][i];
+ $('#app').innerHTML=`<nav><span><button class="mb" data-pa="menu">☰</button><button data-a="out">${i?'‹ '+par:''}</button></span><span><button data-a="prev">‹</button><button data-a="today">Bugün</button><button data-a="next">›</button><button data-a="set">⋯</button></span></nav>`+[vLife,vYear,vMonth,vWeek,vDay][i]();
  if(dir)$('#app').animate([{opacity:0,transform:`scale(${dir>0?.84:1.12})`},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1.2,.36,1)'})}
-function zoom(dir){const i=L.indexOf(V.l)+dir;if(i<0||i>3)return;V.l=L[i];render(dir)}
+function zoom(dir){const i=L.indexOf(V.l)+dir;if(i<0||i>4)return;V.l=L[i];render(dir)}
 function go(g){const [l,ds]=g.split(':'),s=Math.sign(L.indexOf(l)-L.indexOf(V.l));V={l,d:dt(ds)};render(s||1)}
 function shift(n){const d=new Date(V.d),l=V.l;if(l=='year')d.setFullYear(d.getFullYear()+n);else if(l=='month'){d.setDate(1);d.setMonth(d.getMonth()+n)}else d.setDate(d.getDate()+n*(l=='week'?7:1));V.d=d;render()}
 
@@ -61,7 +61,7 @@ const tog=id=>{const p=plans.find(x=>x.id==id);save({...p,done:!p.done})};
 /* ---------- sayfalar (sheet) ---------- */
 const sheet=h=>{$('#sh').innerHTML=`<div>${h}</div>`;$('#sh').classList.add('o')},close=()=>$('#sh').classList.remove('o');
 function edit(id){const p=plans.find(x=>x.id==id);
- sheet(`<div class="card"><input id="et" value="${esc(p.title)}"><input id="ed" type="date" value="${p.day||''}"><input id="etm" type="time" value="${p.time||''}">${rmSel(p)}${rpSel(p)}${iconSel(p)}${estSel(p)}${goalSel(p)}${coverSel(p)}</div><div class="seg">${['Hafif','Orta','Ağır'].map((x,i)=>`<button data-w="${i}" class="${p.weight==i?'on':''}">${x}</button>`).join('')}</div><div class="card"><button class="row" data-a="move" data-i="${id}">Bugüne al</button><button class="row red" data-a="del" data-i="${id}">Sil</button></div><button class="big" data-a="ok" data-i="${id}">Kaydet</button>`)}
+ sheet(`<div class="card"><input id="et" value="${esc(p.title)}"><input id="ed" type="date" value="${p.day||''}">${qdChips('#ed')}<input id="etm" type="time" value="${p.time||''}">${rmSel(p)}${rpSel(p)}${iconSel(p)}${estSel(p)}${goalSel(p)}${coverSel(p)}</div><div class="seg">${['Hafif','Orta','Ağır'].map((x,i)=>`<button data-w="${i}" class="${p.weight==i?'on':''}">${x}</button>`).join('')}</div><div class="card"><button class="row" data-a="move" data-i="${id}">Bugüne al</button><button class="row red" data-a="del" data-i="${id}">Sil</button></div><button class="big" data-a="ok" data-i="${id}">Kaydet</button>`)}
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function push(){try{const reg=await navigator.serviceWorker.ready;if(await Notification.requestPermission()!='granted')return alert('Bildirim izni verilmedi.');
  const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(CFG.vapid)});
