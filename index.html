@@ -211,6 +211,26 @@ nav .nt{position:absolute;left:50%;transform:translateX(-50%);opacity:0;transiti
 #stat{position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:14;font-size:12px;padding:5px 12px;border-radius:14px;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.18);display:none;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}#stat.off{color:var(--warn)}#stat.sv{color:var(--l2)}#stat.ok{color:var(--ok)}
 #tabs .fab{flex:0 0 58px;width:58px;height:58px;border-radius:50%;background:var(--ac);color:#fff;font-size:32px;line-height:1;margin:-28px 4px 0;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;transition:transform .15s}#tabs .fab:active{transform:scale(.92)}
 @media(max-width:999px){body.nobar #qf,body.nobar #pv{display:none}}
+/* ===== tasarım sistemi katmanı ===== */
+:root{--r1:10px;--r2:14px;--r3:20px;--bd:color-mix(in srgb,var(--l) 9%,transparent)}
+h1{font-size:28px;font-weight:700;letter-spacing:-.3px}h2{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--l2);margin:20px 4px 6px}
+.card{border-radius:var(--r2);border:.5px solid var(--bd);box-shadow:none}
+.pc,.tk{border:.5px solid var(--bd);border-left:3px solid var(--ac2,var(--bd));box-shadow:none;border-radius:var(--r1)}
+.p,.row{min-height:44px;align-items:center}.chip,.pc2,.tile{border-radius:var(--r1)}
+h1.hb{background:none;color:var(--l);padding:0;border-radius:0;margin:6px 0 10px}h1.hb small{color:var(--l2)}
+.ph{background:var(--card);color:var(--l);border:.5px solid var(--bd);border-left:6px solid var(--c);border-radius:var(--r2)}.ph small{color:var(--l2)}.ph .rg{background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(120,120,128,.25) 0)}.ph .rg::before{background:var(--card)}
+.pc[data-cv]{background:color-mix(in srgb,var(--cv) 8%,var(--bg))}
+.seg{flex-wrap:nowrap;overflow-x:auto}.seg button{white-space:nowrap}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px!important}
+#sh>div{max-height:90vh;overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r3) var(--r3) 0 0;touch-action:pan-y}
+#sh>div::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:-6px auto 12px}
+.ic{flex:none;vertical-align:middle}#ctx button{display:flex;gap:10px;align-items:center}.tl{display:flex;flex-direction:column;align-items:center;gap:6px}.tile{display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .ic{display:block}nav>span{display:flex;align-items:center}
+.ed .et{width:100%;border:0;background:transparent;font-size:22px;font-weight:600;color:var(--l);padding:4px;font-family:inherit}.ed .es{font-size:12px;color:var(--l2);padding:0 4px 10px}
+.eg{background:var(--card);border:.5px solid var(--bd);border-radius:var(--r2);margin:12px 0;overflow:hidden}.er+.er{border-top:.5px solid var(--bd)}
+.eh{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:44px}.eh span{flex:1}.eh b{font-weight:400;color:var(--l2);font-size:13px;max-width:55%;text-align:right}.eb{padding:4px 14px 14px}.eb input{width:100%;margin-top:8px;border:.5px solid var(--bd);border-radius:var(--r1);padding:10px;background:var(--bg);color:var(--l);font-size:16px}.lbl{font-size:12px;color:var(--l2);margin:10px 0 4px}
+.dotc{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ef{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 0}.ef .ok{background:var(--ac);color:#fff;border-radius:12px;padding:10px 26px;font-weight:600}.ef .dl{color:var(--bad)}.ebd{width:100%;min-height:90px;border:0;padding:12px 14px;font:inherit;font-size:16px;background:transparent;color:var(--l)}
 </style></head><body>
 <div id="app"></div>
 <div id="bar"><form id="qf"><input id="q" placeholder="Ne planlıyorsun?" enterkeyhint="done" autocomplete="off"><button aria-label="Ekle">+</button></form></div>
