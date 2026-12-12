@@ -231,6 +231,16 @@ nav button .ic{display:block}nav>span{display:flex;align-items:center}
 .eh{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:44px}.eh span{flex:1}.eh b{font-weight:400;color:var(--l2);font-size:13px;max-width:55%;text-align:right}.eb{padding:4px 14px 14px}.eb input{width:100%;margin-top:8px;border:.5px solid var(--bd);border-radius:var(--r1);padding:10px;background:var(--bg);color:var(--l);font-size:16px}.lbl{font-size:12px;color:var(--l2);margin:10px 0 4px}
 .dotc{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .ef{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 0}.ef .ok{background:var(--ac);color:#fff;border-radius:12px;padding:10px 26px;font-weight:600}.ef .dl{color:var(--bad)}.ebd{width:100%;min-height:90px;border:0;padding:12px 14px;font:inherit;font-size:16px;background:transparent;color:var(--l)}
+/* ===== hafta görünümü cilası ve masaüstü paneli ===== */
+nav [data-a=out]{display:inline-flex;align-items:center;gap:2px}nav button .ic{display:inline-block}
+.wl{min-height:150px}.wl:empty::before{content:""}
+.wc:nth-child(n+6){background:color-mix(in srgb,var(--card) 90%,var(--l2))}
+.wh::after{content:attr(data-n);margin-left:auto;color:var(--l2);font-size:12px}.wh[data-n=""]::after{content:""}
+.addc{display:flex;align-items:center;gap:4px;width:100%;padding:8px 6px;margin-top:4px;color:var(--l2);font-size:13px;opacity:.55;border-radius:var(--r1);transition:opacity .2s,background .2s}.wc:hover .addc,.addc:focus-visible{opacity:1}.addc:hover{background:color-mix(in srgb,var(--l) 6%,transparent)}
+body.snow::before{opacity:.28;background-size:150px 130px,95px 110px}
+#insp{position:fixed;top:0;right:0;bottom:0;width:380px;background:var(--bg);border-left:.5px solid var(--bd);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 20px;z-index:9;animation:insin .28s cubic-bezier(.22,1,.36,1)}@keyframes insin{from{transform:translateX(24px);opacity:0}}
+.ix{position:absolute;top:14px;right:12px;color:var(--l2)}body.ins{padding-right:380px}body.ins #bar{right:380px}body.ins .ed .et{padding-right:30px}
+@media(max-width:1099px){#insp{display:none}body.ins{padding-right:0}}
 </style></head><body>
 <div id="app"></div>
 <div id="bar"><form id="qf"><input id="q" placeholder="Ne planlıyorsun?" enterkeyhint="done" autocomplete="off"><button aria-label="Ekle">+</button></form></div>

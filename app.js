@@ -25,7 +25,7 @@ function vMonth(){const y=V.d.getFullYear(),m=V.d.getMonth(),t=TODAY();
 function vWeek(){const s=mon(V.d),e=add(s,6),t=TODAY(),sh=d=>AY[d.getMonth()].slice(0,3);
  let h=`<h1>${s.getDate()} ${sh(s)} – ${e.getDate()} ${sh(e)}</h1><div class="card">`;
  for(let i=0;i<7;i++){const d=add(s,i),ds=ymd(d),n=byDay(ds),w=ld(ds);
-  h+=`<div class="p${ds===t?' t':''}" data-g="day:${ds}"><div class="dn"><small>${GN[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></div><div class="tt">${n.length?n.slice(0,3).map(p=>`<div>${p.done?`<s>${esc(p.title)}</s>`:esc(p.title)}</div>`).join('')+(n.length>3?`<small>+${n.length-3}</small>`:''):'<small>Boş gün</small>'}</div><div class="m${w>=7?' hot':''}"><i style="width:${Math.min(100,w*12.5)}%"></i></div></div>`}
+  h+=`<div class="p${ds===t?' t':''}" data-g="day:${ds}"><div class="dn"><small>${GS[d.getDay()]}</small><b>${d.getDate()}</b></div><div class="tt">${n.length?n.slice(0,3).map(p=>`<div>${p.done?`<s>${esc(p.title)}</s>`:esc(p.title)}</div>`).join('')+(n.length>3?`<small>+${n.length-3}</small>`:''):'<small>Boş gün</small>'}</div><div class="m${w>=7?' hot':''}"><i style="width:${Math.min(100,w*12.5)}%"></i></div></div>`}
  return h+'</div><p class="hint">Turuncu çubuk yoğun günü gösterir.</p>'}
 const row=p=>`<div class="p${p.done?' done':''}" data-id="${p.id}"><span class="ck" data-k="${p.id}"></span><div class="tt">${esc(p.title)}${p.time?`<small>${p.time}</small>`:''}</div><span class="wt">${'●'.repeat(p.weight+1)}</span></div>`;
 const cd=t=>{const [h,m]=t.split(':'),x=new Date();x.setHours(+h,+m,0,0);const k=Math.round((x-new Date())/6e4);return k>=60?`${Math.floor(k/60)} sa ${k%60} dk sonra`:k>0?`${k} dk sonra`:'şimdi'};
